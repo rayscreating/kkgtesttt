@@ -879,3 +879,33 @@ h1 em, h2 em, p em { font-family: var(--font); font-style: normal; font-weight: 
 .menu__panel .menu__lang { display: flex; align-items: center; gap: 10px; }
 .menu__lang svg { width: 20px; height: 20px; }
 @media (max-width: 1080px) { .lang { height: 48px; min-width: 48px; } }
+/* v4.5: phones (Ray, 2026-12-05). The hero stacks top to bottom instead of being pinned to the bottom edge, so the
+   headline can never slide up under the header; type, buttons and the quick strip are sized for a phone. */
+@media (max-width: 700px) {
+  .hero__frame { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; height: auto;
+    min-height: calc(100svh - var(--quick-h)); padding: calc(var(--header-h) + 36px) 18px 14px; }
+  .hero__content, .hero__now { position: relative; inset: auto; width: auto; }
+  .hero h1 { margin-top: 0; font-size: clamp(1.875rem, 1.1rem + 3.6vw, 2.375rem); line-height: 1.05; }
+  .hero__lead { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+  .hero h1, .hero__lead { text-shadow: 0 1px 14px rgba(7, 17, 42, .55); }
+  .hero__shade { background: linear-gradient(180deg, rgba(7, 17, 42, .3) 0%, rgba(7, 17, 42, .05) 25%, rgba(7, 17, 42, .55) 55%, rgba(7, 17, 42, .88) 100%); }
+  .hero__actions { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-top: 18px; }
+  .hero__actions .btn { width: auto; min-height: 46px; padding: 0 14px; font-size: .9375rem; white-space: nowrap; }
+  .hero__actions .btn--light { flex: 1 1 auto; }
+  .hero__actions .btn--glass.hero__map { display: inline-flex; flex: 0 0 auto; }
+  .hero__map .long { display: none; }
+  .hero__map .short { display: inline; }
+  .hero__now { padding: 6px 12px 10px; }
+  .now__bar { height: 14px; }
+  .now__link { margin-top: 2px; }
+  .now__go { width: 36px; height: 36px; }
+}
+@media (max-width: 600px) {
+  .quick { padding-top: 12px; }
+  .quick__item { padding: 13px 14px; grid-template-columns: auto 1fr auto; grid-template-areas: "n t i"; column-gap: 10px; }
+  .quick__n { align-self: center; padding-top: 0; }
+  .quick__t { font-size: 1rem; }
+  .quick__item svg { width: 16px; height: 16px; }
+}
+/* A tap leaves :hover stuck on touch screens: no turned arrow there */
+@media (hover: none) { .now__link:hover .now__go { transform: none; } }
