@@ -5,6 +5,9 @@
   'use strict';
   var RESPECT_REDUCED_MOTION = false;
   var M = window.Motion, doc = document, body = doc.body;
+  // CALM: the corporate look (2026-12-05). Turns off the playful extras: cursor-following photos, card tilt,
+  // drifting columns, the word-by-word scroll fade and blurred reveals. Set false to bring them back.
+  var CALM = true;
   var still = !M || (RESPECT_REDUCED_MOTION && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, el) { return (el || doc).querySelector(s); };
@@ -50,7 +53,7 @@
     return $$('.w', el);
   }
   // phones get the rise without the blur: animating blur there costs frames
-  var blurIn = fine ? { opacity: [0, 1], y: [28, 0], filter: ['blur(12px)', 'blur(0px)'] } : { opacity: [0, 1], y: [28, 0] };
+  var blurIn = (fine && !CALM) ? { opacity: [0, 1], y: [28, 0], filter: ['blur(12px)', 'blur(0px)'] } : { opacity: [0, 1], y: [CALM ? 14 : 28, 0] };
   function settle(els) { els.forEach(function (k) { k.style.transform = ''; k.style.filter = ''; k.style.opacity = 1; }); }
   function play(els, opts) {
     if (still) return settle(els);
@@ -100,7 +103,7 @@
   /* Intro statement: each word goes from faint to full ink as it passes up the screen. */
   $$('[data-scrub]').forEach(function (el) {
     var words = splitWords(el), n = words.length;
-    if (still) return;
+    if (still || CALM) return;
     words.forEach(function (w) { w.style.opacity = 0.14; });
     var near = true, last = [];
     new IntersectionObserver(function (es) { near = es[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(el);
@@ -157,7 +160,7 @@
 
   /* Trades band: drifts on its own, rushes with the scroll and turns round when you scroll back up. */
   $$('[data-velocity]').forEach(function (track) {
-    if (still) return;
+    if (still || CALM) return;
     var x = 0, on = false, w = 0, cur = 1;
     var measure = function () { w = track.firstElementChild.getBoundingClientRect().width; };
     measure(); addEventListener('resize', measure);
@@ -174,7 +177,7 @@
 
   /* Service rows: the row's photo follows the cursor, tilting with its speed. */
   (function () {
-    var fp = $('.float-preview'); if (!fp || !fine || still) return;
+    var fp = $('.float-preview'); if (!fp || !fine || still || CALM) return;
     var img = $('img', fp), tx = 0, ty = 0, x = 0, y = 0, running = false;
     function loop() {
       var dx = tx - x; x += dx * 0.14; y += (ty - y) * 0.14;
@@ -250,7 +253,7 @@
       var i = Math.round(vp.scrollLeft / step()); vp.scrollTo({ left: i * step(), behavior: 'smooth' });
     });
     vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    if (!still && fine) cards.forEach(function (c) {
+    if (!still && fine && !CALM) cards.forEach(function (c) {
       var img = $('.rcard__img', c); if (!img) return;
       c.addEventListener('pointermove', function (e) {
         if (down) return;
@@ -284,7 +287,7 @@
     $('#sheet-body').textContent = 'Klienti: ' + p.client + '. ' + p.body;
     var b3 = $('#sheet-3d'); if (b3) { b3.hidden = d3.indexOf(id) < 0; b3.setAttribute('data-id', id); }
     if (!sheet.open) { lastFocus = doc.activeElement; sheet.showModal(); if (lenis) lenis.stop(); }
-    if (!still) M.animate(sheet, Object.assign({ opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, fine ? { filter: ['blur(10px)', 'blur(0px)'] } : {}), { duration: 0.5, ease: ease }).finished.then(function () { sheet.style.filter = ''; });
+    if (!still) M.animate(sheet, Object.assign({ opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, (fine && !CALM) ? { filter: ['blur(10px)', 'blur(0px)'] } : {}), { duration: 0.5, ease: ease }).finished.then(function () { sheet.style.filter = ''; });
     sheet.scrollTop = 0;
     if (push !== false) history.replaceState(null, '', '#p-' + id);
   }
@@ -320,7 +323,7 @@
       drift();
     }
     function drift() {
-      if (still) return;
+      if (still || CALM) return;
       var r = grid.getBoundingClientRect(), d = innerHeight / 2 - (r.top + Math.min(r.height, innerHeight * 1.5) / 2);
       visible().forEach(function (c) {
         var k = cols < 2 ? 0 : +c.dataset.col === 1 ? 1 : +c.dataset.col === 2 ? 0.35 : 0;
