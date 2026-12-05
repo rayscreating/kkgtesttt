@@ -31,34 +31,35 @@
     up: svg('<path d="M7 17 17 7M7 7h10v10"/>'),
     turn: svg('<path d="M3 12a9 4 0 0 0 18 0"/><path d="M21 12a9 4 0 0 0-18 0" opacity=".35"/><path d="m18 9 3 3-3 3"/>')
   };
+  var EN = doc.documentElement.lang === 'en', L = function (sq, en) { return EN ? en : sq; };
   var view = doc.createElement('dialog');
   view.className = 'dv'; view.setAttribute('aria-labelledby', 'dv-title'); view.setAttribute('data-lenis-prevent', '');
   view.innerHTML =
-    '<button class="dv__round dv__close" type="button" data-dv="close" aria-label="Mbyll">' + IC.x + '</button>' +
+    '<button class="dv__round dv__close" type="button" data-dv="close" aria-label="' + L('Mbyll', 'Close') + '">' + IC.x + '</button>' +
     '<div class="dv__grid">' +
-      '<div class="dv__model" role="img" aria-label="Maketi i projektit: tërhiqeni për ta rrotulluar">' +
+      '<div class="dv__model" role="img" aria-label="' + L('Maketi i projektit: tërhiqeni për ta rrotulluar', 'The project model: drag to turn it') + '">' +
         '<div class="dv__shadow"></div>' +
         '<div class="dv__frame"><canvas width="' + PX + '" height="' + PX + '"></canvas></div>' +
-        '<div class="dv__loading">Duke ngarkuar maketin…</div>' +
-        '<div class="dv__spin" aria-hidden="true">' + IC.turn + '<b>360°</b><span>Tërhiqeni për ta rrotulluar</span></div>' +
+        '<div class="dv__loading">' + L('Duke ngarkuar maketin…', 'Loading the model…') + '</div>' +
+        '<div class="dv__spin" aria-hidden="true">' + IC.turn + '<b>360°</b><span>' + L('Tërhiqeni për ta rrotulluar', 'Drag to turn it') + '</span></div>' +
       '</div>' +
       '<div class="dv__info">' +
         '<p class="dv__meta"></p><h2 class="dv__title" id="dv-title"></h2><p class="dv__text"></p>' +
         '<div class="dv__controls">' +
-          '<div class="dv__toggle" role="group" aria-label="Dita ose nata"><i></i>' +
-            '<button type="button" data-mode="day" aria-pressed="true">' + IC.sun + 'Dita</button>' +
-            '<button type="button" data-mode="night" aria-pressed="false">' + IC.moon + 'Nata</button></div>' +
-          '<button class="btn btn--light dv__more" type="button" data-dv="more">Shikoni projektin ' + IC.up + '</button>' +
+          '<div class="dv__toggle" role="group" aria-label="' + L('Dita ose nata', 'Day or night') + '"><i></i>' +
+            '<button type="button" data-mode="day" aria-pressed="true">' + IC.sun + L('Dita', 'Day') + '</button>' +
+            '<button type="button" data-mode="night" aria-pressed="false">' + IC.moon + L('Nata', 'Night') + '</button></div>' +
+          '<button class="btn btn--light dv__more" type="button" data-dv="more">' + L('Shikoni projektin', 'See the project') + ' ' + IC.up + '</button>' +
           '<div class="dv__steps">' +
-            '<button class="dv__round" type="button" data-dv="prev" aria-label="Maketi i mëparshëm">' + IC.prev + '</button>' +
-            '<button class="dv__round" type="button" data-dv="next" aria-label="Maketi tjetër">' + IC.next + '</button></div>' +
+            '<button class="dv__round" type="button" data-dv="prev" aria-label="' + L('Maketi i mëparshëm', 'Previous model') + '">' + IC.prev + '</button>' +
+            '<button class="dv__round" type="button" data-dv="next" aria-label="' + L('Maketi tjetër', 'Next model') + '">' + IC.next + '</button></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
     // the project itself, as a pop-up over the 3D (photos and the full description) without leaving the page
     '<div class="dv__proj" role="dialog" aria-modal="true" aria-labelledby="dv-ptitle">' +
       '<div class="dv__card">' +
-        '<button class="dv__x" type="button" data-dv="pclose" aria-label="Mbyll projektin">' + IC.x + '</button>' +
+        '<button class="dv__x" type="button" data-dv="pclose" aria-label="' + L('Mbyll projektin', 'Close the project') + '">' + IC.x + '</button>' +
         '<p class="dv__pmeta"></p><h3 id="dv-ptitle"></h3><div class="dv__pics"></div><p class="dv__body"></p>' +
       '</div>' +
     '</div>';

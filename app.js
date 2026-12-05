@@ -8,6 +8,10 @@
   // CALM: the corporate look (2026-12-05). Turns off the playful extras: cursor-following photos, card tilt,
   // drifting columns, the word-by-word scroll fade and blurred reveals. Set false to bring them back.
   var CALM = true;
+  // The page's language (html lang, set by tools/render.mjs): the few texts written here come in both.
+  var EN = doc.documentElement.lang === 'en';
+  var L = function (sq, en) { return EN ? en : sq; };
+  var nProj = function (n) { return n + (n === 1 ? L(' projekt', ' project') : L(' projekte', ' projects')); };
   var still = !M || (RESPECT_REDUCED_MOTION && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, el) { return (el || doc).querySelector(s); };
@@ -15,6 +19,10 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ease = [0.22, 1, 0.36, 1];
+
+  /* The hero photo leaves room for the quick-jump strip under it, so the strip shows without scrolling (styles.css v4.3). */
+  var quick = $('.quick');
+  if (quick) { var fitQuick = function () { doc.documentElement.style.setProperty('--quick-h', (quick.offsetHeight + 20) + 'px'); }; fitQuick(); addEventListener('resize', fitQuick); }
 
   /* Smooth scroll */
   var lenis = null;
@@ -129,7 +137,7 @@
       bars.forEach(function (b, k) { b.classList.remove('is-on'); b.classList.toggle('is-done', k < cur); });
       void bars[cur].offsetWidth; bars[cur].classList.add('is-on');
       var s = slides[cur];
-      link.href = 'projektet.html#p-' + s.id;
+      link.href = L('projektet.html', 'projects.html') + '#p-' + s.id;
       $('.now__title', text).textContent = s.t; $('.now__meta', text).textContent = s.m;
       text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap');
     }
@@ -150,7 +158,7 @@
       var p = h ? clamp((lastY - top0) / h, 0, 1) : 0;
       if (p === lastP) return;                              // past the hero (or not moved): nothing to write
       lastP = p;
-      frame.style.transform = 'scale(' + (1 - 0.1 * p).toFixed(4) + ')';
+      // the frame no longer shrinks: the photo stays edge to edge (styles.css v4.2)
       photos.style.transform = 'translate3d(0,' + (18 * p).toFixed(3) + '%,0)';
       content.style.transform = 'translate3d(0,' + (-60 * p).toFixed(2) + 'px,0)';
       content.style.opacity = (1 - 0.8 * p).toFixed(3);
@@ -271,7 +279,7 @@
   var D = window.KKG;
   if (!D) return;
   var byId = {}; D.projects.forEach(function (p) { byId[p.id] = p; });
-  var townName = function (t) { return t === 'Tirana' ? 'Tiranë' : t; };
+  var townName = function (t) { return !EN && t === 'Tirana' ? 'Tiranë' : t; };
   // projects that also exist as a 3D diorama (assets/js/relief.js opens them)
   var d3 = (function () { var s = $('#diorama-data'); return s ? JSON.parse(s.textContent).models.map(function (m) { return m.id; }) : []; })();
 
@@ -284,7 +292,7 @@
     pics.hidden = !p.images.length;
     pics.className = 'sheet__pics' + (p.images.length === 1 ? ' is-one' : p.images.length === 2 ? ' is-two' : '');
     pics.innerHTML = p.images.map(function (im, k) { return '<img src="' + (k ? im.thumb : im.src) + '" alt="' + esc(im.alt) + '">'; }).join('');
-    $('#sheet-body').textContent = 'Klienti: ' + p.client + '. ' + p.body;
+    $('#sheet-body').textContent = L('Klienti: ', 'Client: ') + p.client + '. ' + p.body;
     var b3 = $('#sheet-3d'); if (b3) { b3.hidden = d3.indexOf(id) < 0; b3.setAttribute('data-id', id); }
     if (!sheet.open) { lastFocus = doc.activeElement; sheet.showModal(); if (lenis) lenis.stop(); }
     if (!still) M.animate(sheet, Object.assign({ opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, (fine && !CALM) ? { filter: ['blur(10px)', 'blur(0px)'] } : {}), { duration: 0.5, ease: ease }).finished.then(function () { sheet.style.filter = ''; });
@@ -349,10 +357,10 @@
       cards.forEach(function (c) { c.hidden = true; });
       var shown = match.slice(0, limit);
       shown.forEach(function (c) { c.hidden = false; });
-      results.textContent = match.length === 1 ? '1 projekt' : match.length + ' projekte';
+      results.textContent = nProj(match.length);
       empty.hidden = match.length > 0;
       more.hidden = match.length <= limit;
-      more.textContent = 'Shfaq më shumë projekte (' + (match.length - limit) + ')';
+      more.textContent = L('Shfaq më shumë projekte (', 'Show more projects (') + (match.length - limit) + ')';
       columns();
       return shown;
     }
@@ -499,7 +507,7 @@
         var t = g.dataset.town, n = (towns[t] || []).length;
         g.classList.toggle('is-off', !n); g.classList.toggle('is-new', !!c.fresh[t]); g.classList.toggle('is-sel', st.town === t && !!n);
         g.setAttribute('tabindex', n ? '0' : '-1');
-        g.setAttribute('aria-label', townName(t) + ': ' + n + (n === 1 ? ' projekt' : ' projekte') + ' deri në ' + y);
+        g.setAttribute('aria-label', townName(t) + ': ' + nProj(n) + L(' deri në ', ' up to ') + y);
         g.dataset.n = n;
       });
       var yEl = $('#atlas-year');
@@ -513,7 +521,7 @@
       if (st.town && !towns[st.town]) { select(null); return; }
       if (st.town) {
         var ps = townProjects(st.town);
-        list.innerHTML = '<h3>' + esc(townName(st.town)) + '<span>' + ps.length + (ps.length === 1 ? ' projekt' : ' projekte') + '</span></h3>' +
+        list.innerHTML = '<h3>' + esc(townName(st.town)) + '<span>' + nProj(ps.length) + '</span></h3>' +
           ps.map(function (p) { return '<button type="button" class="atlas__item" data-open="' + p.id + '"><span class="atlas__thumb">' + pic(p) + '</span><span class="atlas__txt"><b>' + esc(p.title) + '</b><span>' + p.year + ' · ' + esc(p.client) + '</span></span>' + (d3.indexOf(p.id) > -1 ? '<span class="atlas__3d">3D</span>' : '') + '</button>'; }).join('');
         if (!still) M.animate($$('.atlas__item', list), { opacity: [0, 1], x: [-14, 0] }, { duration: 0.45, ease: ease, delay: M.stagger(0.04) });
         if (!zoomAnim) showThumbs();
@@ -539,7 +547,7 @@
     function showTip(g) {
       var t = g.dataset.town, ps = townProjects(t); if (!ps.length || st.town === t) return;
       var withPic = ps.filter(function (p) { return p.images.length; })[0] || ps[0], c = at(t);
-      tip.innerHTML = pic(withPic) + '<span><b>' + esc(townName(t)) + '</b><span>' + ps.length + (ps.length === 1 ? ' projekt' : ' projekte') + '</span></span>';
+      tip.innerHTML = pic(withPic) + '<span><b>' + esc(townName(t)) + '</b><span>' + nProj(ps.length) + '</span></span>';
       // sit above the pin (below it near the top edge), kept inside the box; the pointer still aims at the pin
       var half = tip.offsetWidth / 2 || 80, x = clamp(c.x, half + 6, c.w - half - 6);
       tip.classList.toggle('is-below', c.y < 90);
@@ -621,7 +629,8 @@
     ['emri', 'email', 'mesazhi'].forEach(function (n) { f.elements[n].setAttribute('aria-invalid', String(bad.indexOf(n) > -1)); });
     document.getElementById('form-error').hidden = !bad.length;
     if (bad.length) { f.elements[bad[0]].focus(); return; }
-    var body = 'Përshëndetje,\n\n' + v('mesazhi') + '\n\nShërbimi: ' + v('sherbimi') + '\n\n' + v('emri') + ' ' + v('mbiemri') + '\n' + v('email') + (v('telefon') ? '\n' + v('telefon') : '');
-    location.href = 'mailto:henrialeksi@kkgproject.com?subject=' + encodeURIComponent('Kërkesë për ofertë: ' + v('sherbimi')) + '&body=' + encodeURIComponent(body);
+    var en = document.documentElement.lang === 'en';
+    var body = (en ? 'Hello,' : 'Përshëndetje,') + '\n\n' + v('mesazhi') + '\n\n' + (en ? 'Service: ' : 'Shërbimi: ') + v('sherbimi') + '\n\n' + v('emri') + ' ' + v('mbiemri') + '\n' + v('email') + (v('telefon') ? '\n' + v('telefon') : '');
+    location.href = 'mailto:henrialeksi@kkgproject.com?subject=' + encodeURIComponent((en ? 'Quote request: ' : 'Kërkesë për ofertë: ') + v('sherbimi')) + '&body=' + encodeURIComponent(body);
   });
 })();

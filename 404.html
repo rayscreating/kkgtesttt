@@ -2,12 +2,32 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8">
+<script>
+/* Language: Albanian for visitors whose browser speaks Albanian or who are in Albania, English for everyone else.
+   A choice made with the switch in the header is remembered and wins. Search engines are never redirected, so both
+   languages get listed (each page names its other version with hreflang below). */
+(function () {
+  var d = document.documentElement, k = 'kkg-lang', alt = null, saved = null;
+  d.classList.add('js');
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lang]');
+    if (a) try { localStorage.setItem(k, a.getAttribute('data-lang')); } catch (e) {}
+  });
+  if (!alt || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent)) return;
+  var langs = navigator.languages || [navigator.language || ''], tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var albanian = langs.some(function (l) { return /^sq\b/i.test(l); }) || tz === 'Europe/Tirane';
+  var want = saved || (albanian ? 'sq' : 'en');
+  if (want !== d.lang) location.replace(alt + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faqja nuk u gjet · KKG Project</title>
 <meta name="description" content="Faqja që kërkuat nuk ekziston më ose është zhvendosur.">
 <meta property="og:title" content="Faqja nuk u gjet · KKG Project">
 <meta property="og:description" content="Faqja që kërkuat nuk ekziston më ose është zhvendosur.">
-<meta property="og:image" content="assets/img/p/30-1.webp">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C1B3F">
 <meta name="view-transition" content="same-origin">
 <link rel="icon" href="assets/img/logo_nav.svg" type="image/svg+xml">
@@ -15,11 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=a9e4da43">
-<script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"KKG Project sh.p.k.","url":"https://kkg.al/","email":"henrialeksi@kkgproject.com","telephone":["+355692020117","+355682050122"],"foundingDate":"2014","address":{"@type":"PostalAddress","streetAddress":"Rruga \"Sami Frashëri\", Ndërtesa 19, Hyrja 8, Kati 9","postalCode":"1019","addressLocality":"Tiranë","addressCountry":"AL"},"sameAs":["https://www.instagram.com/kkgproject/","https://www.facebook.com/pages/category/Company/KKG-Project-Consulting-Engineers-822449124536688/"]}
-</script>
+<link rel="stylesheet" href="styles.css?v=9e03f7ec">
 </head>
 <body data-page="404">
 <a class="skip" href="#main">Kalo te përmbajtja</a>
@@ -37,9 +53,11 @@
       <a href="kompania.html" data-nav="kompania">Kompania</a>
       <a href="sherbimet.html" data-nav="sherbimet">Shërbimet</a>
       <a href="projektet.html" data-nav="projektet">Projektet</a>
+      <a href="index.html#harta-3d">Harta 3D</a>
       <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
     </nav>
     <a class="btn btn--accent btn--sm site-header__cta" href="kontakt.html" data-magnetic><span>Kërkoni ofertë</span> <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+    <a class="lang" href="en.html" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>
     <details class="menu">
       <summary aria-label="Hap menunë"><span class="menu__lines" aria-hidden="true"><i></i><i></i></span></summary>
       <nav class="menu__panel" aria-label="Kryesore, celular">
@@ -47,7 +65,9 @@
         <a href="kompania.html" data-nav="kompania">Kompania</a>
         <a href="sherbimet.html" data-nav="sherbimet">Shërbimet</a>
         <a href="projektet.html" data-nav="projektet">Projektet</a>
+        <a href="index.html#harta-3d">Harta 3D</a>
         <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
+        <a class="menu__lang" href="en.html" hreflang="en" lang="en" data-lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg> English</a>
         <a class="btn btn--accent" href="kontakt.html">Kërkoni ofertë <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
       </nav>
     </details>
@@ -63,6 +83,7 @@
     <div class="hero__actions" data-rise>
       <a class="btn btn--light btn--lg" href="index.html" data-magnetic>Kthehuni te kreu <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
       <a class="btn btn--ghost btn--lg" href="projektet.html">Shikoni projektet</a>
+      <a class="btn btn--ghost btn--lg" href="en.html" lang="en" hreflang="en" data-lang="en">English</a>
     </div>
   </div>
 </section>
@@ -82,6 +103,7 @@
         <li><a href="sherbimet.html">Shërbimet</a></li>
         <li><a href="projektet.html">Projektet</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="en.html" hreflang="en" lang="en" data-lang="en">English</a></li>
       </ul>
     </div>
     <div>
@@ -127,6 +149,6 @@
 
 <script src="assets/js/lenis.js?v=e2911663"></script>
 <script src="assets/js/motion.js?v=9bc4a783"></script>
-<script src="app.js?v=f412e4de"></script>
+<script src="app.js?v=8149e914"></script>
 </body>
 </html>
