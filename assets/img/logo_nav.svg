@@ -1,0 +1,32 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_1425_1458)">
+<path d="M15 3.00098L3 15.001L15 27.001L27 15.001L15 3.00098Z" fill="#000080" stroke="#000080" stroke-width="0.268557"/>
+<path d="M14.13 3.86666C8.65142 4.29518 4.29952 8.64808 3.87109 14.1279Z" fill="#000080"/>
+<path d="M26.128 14.1279C25.6996 8.64808 21.3477 4.29518 15.8691 3.86666Z" fill="#000080"/>
+<path d="M15.8691 26.1299C21.3477 25.7014 25.6996 21.3485 26.128 15.8686Z" fill="#000080"/>
+<path d="M3.87109 15.8686C4.29952 21.3485 8.65142 25.7014 14.13 26.1299L3.87109 15.8686Z" fill="#000080"/>
+<path d="M4.22266 16.2212C4.79196 21.2448 8.75617 25.209 13.7798 25.7783L4.22266 16.2212Z" fill="white"/>
+<path d="M16.2227 25.7783C21.2463 25.209 25.2105 21.2448 25.7798 16.2212Z" fill="white"/>
+<path d="M25.7798 13.7793C25.2105 8.75569 21.2463 4.79148 16.2227 4.22218Z" fill="white"/>
+<path d="M13.7798 4.22218C8.75617 4.79148 4.79196 8.75569 4.22266 13.7793Z" fill="white"/>
+<path d="M12.5909 10.5402L9.49201 13.7064V10.5144H8.40039V19.4258H9.49201V16.3346L12.4978 19.4258H13.9024L9.61876 15.0179L14.0033 10.5402H12.5909Z" stroke="#00009E" stroke-width="0.268556" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9668 15.0153L15.2531 19.4258H16.6577L12.374 15.0179L16.7586 10.5402H15.3462L10.9668 15.0153Z" stroke="#00009E" stroke-width="0.268556" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.9165 15.0153L19.6302 19.4258H18.0859V13.9393H20.308V14.9843H18.9913V18.6394L22.5093 15.0179L18.1273 10.5402H19.5371L23.9165 15.0153Z" stroke="#00009E" stroke-width="0.268556" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.1697 8.57617H19.8286L26.2542 15.0017L19.8286 21.4272H10.1697L3.74414 15.0017L10.1697 8.57617Z" fill="white" stroke="#000080" stroke-width="0.268557"/>
+<path d="M15.3462 10.541H16.7586L12.374 15.0187L16.6577 19.4265H15.2531L10.9668 15.0161L15.3462 10.541Z" fill="#000080" stroke="#000080" stroke-width="0.268557"/>
+<path d="M8.40039 10.5146H9.492V13.7067L12.5909 10.5405H14.0033L9.61876 15.0182L13.9024 19.426H12.4978L9.492 16.3349V19.426H8.40039V10.5146Z" fill="#000080" stroke="#000080" stroke-width="0.268557"/>
+<path d="M18.1273 10.541H19.5371L23.9165 15.0161L19.6302 19.4265H18.0859V13.94H20.308V14.9851H18.9913V18.6402L22.5093 15.0187L18.1273 10.541Z" fill="#000080" stroke="#000080" stroke-width="0.268557"/>
+</g>
+<defs>
+<filter id="filter0_d_1425_1458" x="0.810547" y="0.811523" width="28.3789" height="28.3789" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="lighten" in2="BackgroundImageFix" result="effect1_dropShadow_1425_1458"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1425_1458" result="shape"/>
+</filter>
+</defs>
+</svg>
