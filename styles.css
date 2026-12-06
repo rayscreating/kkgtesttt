@@ -566,7 +566,7 @@ main:focus { outline: none; }
 
 /* Dialog: the page behind it blurs */
 .sheet { border: 0; padding: 0; width: min(1000px, calc(100vw - 24px)); max-height: calc(100svh - 32px); border-radius: var(--r-lg); background: var(--white); color: var(--ink); box-shadow: 0 40px 100px -30px rgba(7, 17, 42, .6); overscroll-behavior: contain; }
-.sheet::backdrop { background: rgba(7, 17, 42, .32); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.sheet::backdrop { background: rgba(7, 17, 42, .6); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .sheet__inner { padding: clamp(20px, 3.5vw, 44px); display: grid; gap: 18px; }
 .sheet__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .sheet__meta { font-size: var(--t-sm); color: #6A6C8C; }
@@ -654,7 +654,8 @@ main:focus { outline: none; }
 
 /* ---- the diorama viewer: a model to turn, day and night, and its project (assets/js/relief.js) ---- */
 dialog.dv { width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--white); overflow: hidden; }
-dialog.dv::backdrop { background: rgba(7, 17, 42, .45); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
+/* Safari applies no blur behind a dialog, so the dim alone has to hide the page */
+dialog.dv::backdrop { background: rgba(7, 17, 42, .86); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
 .dv__grid { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); align-items: center; gap: clamp(12px, 2vw, 32px); padding: clamp(12px, 2vw, 32px) clamp(16px, 3vw, 48px); }
 .dv__model { position: relative; justify-self: center; width: min(100%, calc((100svh - 64px) * 1.5), 1500px); aspect-ratio: 3 / 2; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .dv__model.is-drag { cursor: grabbing; }
@@ -672,7 +673,7 @@ dialog.dv::backdrop { background: rgba(7, 17, 42, .45); -webkit-backdrop-filter:
 .dv__spin span { color: rgba(255, 255, 255, .78); }
 .dv__spin.is-gone { opacity: 0; translate: -50% 10px; }
 @keyframes dv-sway { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
-.dv__info { align-self: center; padding: clamp(22px, 2.4vw, 32px); border-radius: 4px; background: rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, .18); }
+.dv__info { align-self: center; padding: clamp(22px, 2.4vw, 32px); border-radius: 4px; background: rgba(16, 30, 66, .94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, .18); }
 /* touch screens: no live blur behind the viewer and its card (one less full-screen effect while the model turns) */
 @media (hover: none) {
   dialog.dv::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(7, 17, 42, .9); }
@@ -889,9 +890,9 @@ h1 em, h2 em, p em { font-family: var(--font); font-style: normal; font-weight: 
   .hero__lead { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
   .hero h1, .hero__lead { text-shadow: 0 1px 14px rgba(7, 17, 42, .55); }
   .hero__shade { background: linear-gradient(180deg, rgba(7, 17, 42, .3) 0%, rgba(7, 17, 42, .05) 25%, rgba(7, 17, 42, .55) 55%, rgba(7, 17, 42, .88) 100%); }
-  .hero__actions { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-top: 18px; }
-  .hero__actions .btn { width: auto; min-height: 46px; padding: 0 14px; font-size: .9375rem; white-space: nowrap; }
-  .hero__actions .btn--light { flex: 1 1 auto; }
+  .hero .hero__actions { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-top: 18px; }   /* the home hero only: other pages' button rows stack */
+  .hero .hero__actions .btn { width: auto; min-height: 46px; padding: 0 14px; font-size: .9375rem; white-space: nowrap; }
+  .hero .hero__actions .btn--light { flex: 1 1 auto; }
   .hero__actions .btn--glass.hero__map { display: inline-flex; flex: 0 0 auto; }
   .hero__map .long { display: none; }
   .hero__map .short { display: inline; }
