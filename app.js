@@ -75,7 +75,7 @@
   $$('[data-rise]').forEach(function (el, i) {
     if (still) return settle([el]);
     var inHero = el.closest('.hero, .page-head');
-    M.inView(el, function () { play([el], { delay: inHero ? 0.35 + i * 0.1 : 0.05 }); }, { amount: 0.2 });
+    M.inView(el, function () { play([el], { delay: inHero ? 0.15 + i * 0.08 : 0.05 }); }, { amount: 0.2 });
   });
 
   /* Blocks: the parts of each block rise in out of a blur, staggered, once. */
@@ -294,19 +294,29 @@
     pics.innerHTML = p.images.map(function (im, k) { return '<img src="' + (k ? im.thumb : im.src) + '" alt="' + esc(im.alt) + '">'; }).join('');
     $('#sheet-body').textContent = L('Klienti: ', 'Client: ') + p.client + '. ' + p.body;
     var b3 = $('#sheet-3d'); if (b3) { b3.hidden = d3.indexOf(id) < 0; b3.setAttribute('data-id', id); }
-    if (!sheet.open) { lastFocus = doc.activeElement; sheet.showModal(); if (lenis) lenis.stop(); }
+    var wasOpen = sheet.open;
+    if (!wasOpen) { lastFocus = doc.activeElement; sheet.showModal(); if (lenis) lenis.stop(); }
     if (!still) M.animate(sheet, Object.assign({ opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, (fine && !CALM) ? { filter: ['blur(10px)', 'blur(0px)'] } : {}), { duration: 0.5, ease: ease }).finished.then(function () { sheet.style.filter = ''; });
     sheet.scrollTop = 0;
-    if (push !== false) history.replaceState(null, '', '#p-' + id);
+    // a new history entry when the sheet opens, so the phone's Back button closes it instead of leaving the page
+    if (push !== false) history[wasOpen ? 'replaceState' : 'pushState']({ sheet: 1 }, '', '#p-' + id);
   }
-  sheet.addEventListener('close', function () { if (lenis) lenis.start(); history.replaceState(null, '', location.pathname + location.search); if (lastFocus) lastFocus.focus(); });
+  sheet.addEventListener('close', function () {
+    if (lenis) lenis.start();
+    // going on to the 3D model: its viewer takes over this history entry (relief.js), so Back then closes the viewer
+    var own = history.state && history.state.sheet;
+    if (sheet.dataset.to3d) { delete sheet.dataset.to3d; if (!own) history.replaceState(null, '', location.pathname + location.search); }
+    else if (own) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus) lastFocus.focus();
+  });
+  addEventListener('popstate', function () { if (sheet.open) sheet.close(); });
   sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('[data-close]')) sheet.close(); });
   var b3d = $('#sheet-3d');
   // the sheet's close event comes a moment later and restarts the scroll, so the model opens only after it
   if (b3d) b3d.addEventListener('click', function () {
     var id = +b3d.getAttribute('data-id');
     sheet.addEventListener('close', function () { if (window.KKGDiorama) window.KKGDiorama.open(id); }, { once: true });
-    sheet.close();
+    sheet.dataset.to3d = 1; sheet.close();
   });
   doc.addEventListener('click', function (e) {
     var a = e.target.closest('[data-open]'); if (!a) return;

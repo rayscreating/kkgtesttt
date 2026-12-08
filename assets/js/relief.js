@@ -176,6 +176,8 @@
   }
   function open(i) {
     load(i);
+    // its own history entry (or the project sheet's, when opened from it), so the phone's Back button closes the viewer
+    if (!view.open) history[history.state && history.state.sheet ? 'replaceState' : 'pushState']({ dv: 1 }, '', location.pathname + location.search);
     view.showModal();
     if (lenis()) lenis().stop();
     last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
@@ -189,7 +191,9 @@
   view.addEventListener('close', function () {
     cancelAnimationFrame(raf); closeProj();
     if (lenis()) lenis().start();
+    if (history.state && history.state.dv) history.back();
   });
+  addEventListener('popstate', function () { if (view.open) view.close(); });
   view.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dv]');
     if (!b) { if (e.target === view || e.target.classList.contains('dv__grid')) view.close(); return; }

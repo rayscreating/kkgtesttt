@@ -1,6 +1,10 @@
 /* KKG Project, v3. Palette from the KKG logo: navy #000080, its stroke blue #00009E, white.
    No gradients as decoration: flat fields, real photographs, frosted glass over them.
    Motion lives in app.js (Lenis smooth scroll + Motion); nothing ever pins or stops the scroll. */
+/* The fonts are served with the site (latin subset, which holds every character the pages use): no wait on another host.
+   IBM Plex Sans is one variable file for weights 400 to 700. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/ibm-plex-sans.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/fonts/manrope-800.woff2) format("woff2"); }
 :root {
   --navy: #0C1B3F;
   --navy-bright: #1D3473;
@@ -507,7 +511,7 @@ body.header-hidden .toolbar { top: 12px; }
 .feature__frame { display: block; overflow: hidden; border-radius: var(--r-lg); background: var(--mist); }
 .feature__frame img { display: block; width: 100%; height: auto; }   /* the whole photo: the frame takes its proportions */
 .feature__img figcaption { margin-top: 14px; font-size: var(--t-sm); color: var(--fg-soft); }
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--hair); width: 100%; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px 24px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--hair); width: 100%; }
 .facts dt { font-size: var(--t-sm); color: var(--fg-soft); }
 .facts dd { font-weight: 600; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--accent); }
 .mission p { max-width: 900px; margin-top: 24px; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.025em; }
@@ -628,6 +632,8 @@ main:focus { outline: none; }
   .site-footer__grid { grid-template-columns: minmax(0, 1fr); }
   .search { flex-basis: 100%; }
   .toolbar { position: static; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }   /* four filters as an even 2 x 2, not three and an orphan */
+  .chip { padding: 0 10px; }
   .recent__head { align-items: center; }
   .rcard { width: 84vw; }
   .rcard__img { height: auto; aspect-ratio: var(--ar); }
