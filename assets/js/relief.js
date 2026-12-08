@@ -7,7 +7,7 @@
   var src = document.getElementById('diorama-data'); if (!src) return;
   var DATA = JSON.parse(src.textContent), MODELS = DATA.models, V = DATA.v, BASE = 'diorama/';
   // phones: 720 px copies of the frames (diorama/frames-s), half the data and half the decoded memory of the 1000 px ones
-  var SMALL = matchMedia('(max-width: 700px)').matches, PX = SMALL ? 720 : 1000, DIR = SMALL ? 'frames-s/' : 'frames/';
+  var SMALL = matchMedia('(max-width: 700px)').matches, PX = SMALL ? 720 : 2000, DIR = SMALL ? 'frames-s/' : 'frames/';
   var doc = document;
   var $ = function (s, el) { return (el || doc).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
@@ -109,8 +109,24 @@
   // the mode on screen alone: never the day under the night (its edges showed round the lit building, and a night frame
   // still loading let the day one show through). The other mode only fills in while this one has nothing yet, and the
   // two overlap only during the short fade between them.
+  // computers: once the model stops turning, the 2000 px still of that angle (frames-l) replaces the 1000 px frame,
+  // so it is sharp on a Retina screen; while it turns the light frames keep it smooth. A few stills are kept.
+  var sharp = {}, sharpKeys = [];
+  function still(set, mode) {
+    var m = MODELS[cur]; if (SMALL || !m.large || !m.large[mode] || !set.length) return null;
+    var k = m.key + '/' + mode + '/' + pad(frameAt(set)), im = sharp[k];
+    if (!im) {
+      im = sharp[k] = new Image(); im.decoding = 'async';
+      im.addEventListener('load', function () { lastDrawn = null; }, { once: true });
+      im.src = BASE + 'frames-l/' + k + '.webp' + V;
+      sharpKeys.push(k); if (sharpKeys.length > 8) delete sharp[sharpKeys.shift()];
+    }
+    return ready(im) ? im : null;
+  }
+  var resting = function () { return !dragging && vel === 0 && shown === turn && (mix === 0 || mix === 1); };
   function draw() {
     ctx.clearRect(0, 0, PX, PX);
+    if (resting()) { var s = mix ? still(night, 'night') : still(day, 'day'); if (s) { ctx.drawImage(s, 0, 0, PX, PX); return; } }
     var d = pick(day), n = pick(night);
     if (mix >= 1 && n) ctx.drawImage(n, 0, 0, PX, PX);
     else if (mix <= 0 && d) ctx.drawImage(d, 0, 0, PX, PX);
@@ -127,7 +143,7 @@
     if (Math.abs(turn - shown) < 1e-5) shown = turn;
     mix += (target - mix) * Math.min(1, dt / 220);
     if (Math.abs(target - mix) < 0.002) mix = target;
-    var key = frameAt(day) + '|' + frameAt(night) + '|' + mix.toFixed(3);
+    var key = frameAt(day) + '|' + frameAt(night) + '|' + mix.toFixed(3) + '|' + resting();
     if (key !== lastDrawn) { draw(); lastDrawn = key; }
     raf = requestAnimationFrame(tick);
   }
