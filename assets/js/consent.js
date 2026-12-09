@@ -2,6 +2,7 @@
    To add tracking (analytics, a pixel, an embed), put it in the page blocked, as
      <script type="text/plain" data-consent="analytics" src="https://..."></script>   (or with the code inline)
    and this file runs it only once the visitor has pressed Accept, on this and every later page.
+   Its host must also be allowed in the Content-Security-Policy (csp() in tools/render.mjs), or the browser blocks it.
    The choice is kept in localStorage ('kkg-consent') and asked again after a year. Reject is as easy as Accept,
    and the footer's "Cookie settings" reopens the banner to change it. */
 (function () {

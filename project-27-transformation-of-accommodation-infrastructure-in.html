@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ouvjFGCgQvHZAk0KwHPdAyN+1HbSdI8U7crPMI3J+HY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* Language: Albanian for visitors whose browser speaks Albanian or who are in Albania, English for everyone else.
    A choice made with the switch in the header is remembered and wins. Search engines are never redirected, so both
    languages get listed (each page names its other version with hreflang below). */
 (function () {
   var d = document.documentElement, k = 'kkg-lang', alt = "projekt-27-transformimi-i-infrastruktures-akomoduese-ne.html", saved = null;
+  // clickjacking: inside another site's frame the page stays invisible (GitHub Pages cannot send frame-ancestors)
+  if (self !== top) try { top.location.hostname; } catch (e) { d.style.visibility = 'hidden'; }
   d.classList.add('js');
   try { saved = localStorage.getItem(k); } catch (e) {}
   document.addEventListener('click', function (e) {
@@ -169,8 +173,8 @@
     <button type="button" class="consent__btn" data-consent-choice="granted">Accept</button>
   </div>
 </section>
-<script src="assets/js/consent.js?v=3d8a3208"></script>
-<!-- Tracking goes here, blocked until the visitor accepts: <script type="text/plain" data-consent="analytics" src="..."></script> (see assets/js/consent.js) -->
+<script src="assets/js/consent.js?v=8a5468fc"></script>
+<!-- Tracking goes here, blocked until the visitor accepts (see assets/js/consent.js). Its host must also be added to the CSP in tools/render.mjs. -->
 
 
 <script src="assets/js/lenis.js?v=e2911663"></script>
