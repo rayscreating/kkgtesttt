@@ -108,6 +108,26 @@
     }, { amount: 0.6 });
   });
 
+  /* "What KKG stands for": the section holds on screen while the drawing builds with the scroll (styles.css .kkg-plan). */
+  $$('[data-plan]').forEach(function (el) {
+    // the 3D buildings (assets/js/kkg-model.js, three.js inside) load only when the section comes near
+    new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      import('./assets/js/kkg-model.js').then(function (m) { m.default(el, still); }).catch(function () { el.classList.remove('is-scrub'); });
+    }, { rootMargin: '1500px 0px' }).observe(el);
+    if (still) return;                                     // reduced motion: no pinning, the model shows complete
+    el.classList.add('is-scrub');
+    var last = -1;
+    scrubs.push(function () {
+      var r = el.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = clamp((vh * 0.8 - r.top) / (r.height - vh * 0.2), 0, 1).toFixed(3); // starts while the section rises into view, so the hold is short
+      if (p !== last) { el.style.setProperty('--p', p); last = p; }
+    });
+    scrubs[scrubs.length - 1]();
+  });
+
   /* Intro statement: each word goes from faint to full ink as it passes up the screen. */
   $$('[data-scrub]').forEach(function (el) {
     var words = splitWords(el), n = words.length;

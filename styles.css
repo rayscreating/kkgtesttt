@@ -132,8 +132,16 @@ body :focus-visible, .hero :focus-visible, .site-footer :focus-visible, .cta :fo
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 1.0625rem var(--font); color: var(--navy); text-decoration: none; letter-spacing: -0.02em; margin-right: auto; }
 .brand img { width: 34px; height: 34px; transition: transform .6s var(--ease); }
 .brand:hover img { transform: rotate(-90deg); }
+/* The slogan under the name, as KKG asked: the three words that make up K-K-G, with their first letters picked out */
+.brand__text { display: grid; gap: 3px; line-height: 1.1; }
+.brand__slogan { font-size: 11.5px; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; }
+.brand__slogan b { font-weight: 700; color: var(--navy); }
+.brand__br { display: none; }
+@media (min-width: 1081px) and (max-width: 1360px) { .brand__br { display: inline; } }   /* the full nav is out: the slogan takes two lines */
+@media (max-width: 600px) { .brand__name { font-size: 15px; } .brand__slogan { font-size: 10.5px; line-height: 1.25; } .brand__br { display: inline; } }
+@media (max-width: 400px) { .brand { min-width: 0; } .brand__slogan { white-space: normal; } .brand__br { display: none; } }
 .nav { position: relative; display: flex; gap: 2px; }
-.nav a { position: relative; z-index: 1; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: var(--t-sm); color: var(--ink-soft); transition: color .25s; }
+.nav a { white-space: nowrap; position: relative; z-index: 1; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: var(--t-sm); color: var(--ink-soft); transition: color .25s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--navy); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--navy); }
 .nav__pill { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 4px; background: rgba(12, 27, 63, .07); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; pointer-events: none; }
@@ -970,3 +978,50 @@ h1 em, h2 em, p em { font-family: var(--font); font-style: normal; font-weight: 
 }
 /* A tap leaves :hover stuck on touch screens: no turned arrow there */
 @media (hover: none) { .now__link:hover .now__go { transform: none; } }
+
+/* "What KKG stands for" (Eni's slogan, 2026-12-09): the letters are the site plan of three buildings, in 3D
+   (src/kkg-model.js, built to assets/js/kkg-model.js). --p (0..1) comes from the scroll in app.js; the words fade in
+   by their --a..--b window and hang from the ends of the axes. Without WebGL or script: the three words in a row. */
+.kkg-plan { --p: 1; position: relative; }
+.kkg-plan.is-scrub { height: 180vh; }
+.kkg-plan__stage { position: relative; padding-block: var(--section); overflow: clip; }
+.kkg-plan.is-scrub .kkg-plan__stage { position: sticky; top: 0; }
+.kkg-plan.is-3d .kkg-plan__stage { height: 100svh; padding-block: 0; }
+.kkg-plan [style*="--a"] { --t: clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1); }
+.kkg-plan__model { position: absolute; inset: 0; touch-action: pan-y; }
+.kkg-plan__model canvas { display: block; width: 100%; height: 100%; }
+.kkg-plan__keys { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.kkg-plan__keys li { font-size: clamp(1rem, .6rem + 1.4vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15;
+  opacity: var(--t); translate: 0 calc((1 - var(--t)) * 14px); }
+.kkg-plan__key { display: grid; justify-items: center; gap: .5em; margin: 0 auto; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+.kkg-plan__key b { font-weight: 800; }
+.kkg-plan__n { display: grid; place-items: center; width: 2em; height: 2em; border: 1.5px solid var(--fg-soft); border-radius: 50%;
+  font-size: .6em; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--bg); transition: background-color .3s, color .3s, border-color .3s; }
+.kkg-plan__w { transition: opacity .3s; }
+.kkg-plan li.is-on .kkg-plan__n { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.kkg-plan.has-on li:not(.is-on) .kkg-plan__w { opacity: .4; }
+.kkg-plan.is-3d .container { position: static; }
+.kkg-plan.is-3d .kkg-plan__keys { position: absolute; inset: 0; display: block; pointer-events: none; }
+.kkg-plan.is-3d .kkg-plan__keys li { position: absolute; left: 0; top: 0; pointer-events: auto; }
+.kkg-plan.is-3d .kkg-plan__key { translate: -50% -.6em; }   /* the number's circle sits on the end of the axis */
+.kkg-plan.is-col .kkg-plan__key { grid-auto-flow: column; align-items: center; justify-items: start; text-align: left; translate: -.6em -50%; }
+.kkg-plan.is-col .kkg-plan__w { max-width: 7.2em; }
+
+/* Company page: what KKG stands for (Eni's slogan, 2026-12-10). The letters are the same Manrope ExtraBold as the 3D
+   buildings on the home page; on a phone each letter stands beside its word. */
+.kkg-name__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.kkg-name__list li { display: grid; align-content: start; gap: 12px; padding-top: 28px; border-top: 1px solid var(--hair); }
+.kkg-name__l { font: 800 clamp(6rem, 2rem + 10vw, 12rem)/.78 "Manrope", var(--font); letter-spacing: -0.02em; color: var(--fg); margin-bottom: 16px; }
+.kkg-name__list h3 { font-size: clamp(1.25rem, 1rem + .7vw, 1.625rem); font-weight: 500; }
+.kkg-name__list h3 b { font-weight: 800; }
+.kkg-name__list p { color: var(--fg-soft); max-width: 38ch; }
+.kkg-name__list strong { color: var(--fg); font-weight: 600; }
+@media (max-width: 700px) {   /* phone: still three across, as on a computer; the long sentence stays for wider screens */
+  .kkg-name__list { gap: 12px; }
+  .kkg-name__list li { gap: 6px; padding-top: 18px; }
+  .kkg-name__l { font-size: clamp(3.5rem, 19vw, 5.5rem); margin-bottom: 8px; }
+  .kkg-name__list h3 { font-size: clamp(.8rem, 3.9vw, 1rem); letter-spacing: -0.01em; }
+  .kkg-name__list p { font-size: clamp(.75rem, 3.4vw, .875rem); line-height: 1.3; }
+  .kkg-name__more { display: none; }
+}
