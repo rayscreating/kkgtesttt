@@ -157,7 +157,7 @@
       bars.forEach(function (b, k) { b.classList.remove('is-on'); b.classList.toggle('is-done', k < cur); });
       void bars[cur].offsetWidth; bars[cur].classList.add('is-on');
       var s = slides[cur];
-      link.href = L('projektet.html', 'projects.html') + '#p-' + s.id;
+      link.href = L('/projektet', '/projects') + '#p-' + s.id;
       $('.now__title', text).textContent = s.t; $('.now__meta', text).textContent = s.m;
       text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap');
     }

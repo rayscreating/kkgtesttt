@@ -2,17 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H1wJaG1E+uBGs0/4EpvYtD8GL6p0ObOUkPIvMcIeHY0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M18XkR3k6OU9KwbS0GuNIA+/OINQRG59/RVEJXLVWUc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* Language: Albanian for visitors whose browser speaks Albanian or who are in Albania, English for everyone else.
    A choice made with the switch in the header is remembered and wins. Search engines are never redirected, so both
    languages get listed (each page names its other version with hreflang below). */
 (function () {
-  var d = document.documentElement, k = 'kkg-lang', alt = "projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave.html", saved = null;
+  var d = document.documentElement, k = 'kkg-lang', alt = "/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave", saved = null;
   // clickjacking: inside another site's frame the page stays invisible (GitHub Pages cannot send frame-ancestors)
   if (self !== top) try { top.location.hostname; } catch (e) { d.style.visibility = 'hidden'; }
   d.classList.add('js');
+  // an old address (…/kompania.html, …/index.html) shows clean in the address bar; both load the same page
+  var path = location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  if (path !== location.pathname) history.replaceState(null, '', path + location.search + location.hash);
   try { saved = localStorage.getItem(k); } catch (e) {}
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-lang]');
@@ -31,20 +34,20 @@
 <meta name="description" content="Supervision, Testing, Consultancy, Fier, Patos, Roskovec, Strum, Kurjan, 2019. Supervision, testing, and consultancy for the rehabilitation of health centers…">
 <meta property="og:title" content="Health Project for the Rehabilitation of Health Centers in…">
 <meta property="og:description" content="Supervision, Testing, Consultancy, Fier, Patos, Roskovec, Strum, Kurjan, 2019. Supervision, testing, and consultancy for the rehabilitation of health centers…">
-<link rel="canonical" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health.html">
-<link rel="alternate" hreflang="sq" href="https://kkg.al/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave.html">
-<link rel="alternate" hreflang="en" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health.html">
-<link rel="alternate" hreflang="x-default" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health.html">
+<link rel="canonical" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health">
+<link rel="alternate" hreflang="sq" href="https://kkg.al/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave">
+<link rel="alternate" hreflang="en" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health">
+<link rel="alternate" hreflang="x-default" href="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KKG Project">
-<meta property="og:url" content="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health.html">
+<meta property="og:url" content="https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="sq_AL">
 <meta property="og:image" content="https://kkg.al/assets/img/p/7-1.webp">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="768">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://kkg.al/#kkg","name":"KKG Project sh.p.k.","alternateName":"KKG Project","slogan":"Knowledge, Keep-supervision & General Engineering","url":"https://kkg.al/","logo":"https://kkg.al/assets/img/apple-touch-icon.png","image":"https://kkg.al/assets/img/og.jpg","email":"henrialeksi@kkgproject.com","telephone":["+355692020117","+355682050122"],"foundingDate":"2014","areaServed":{"@type":"Country","name":"Albania"},"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Rruga \"Sami Frashëri\", Ndërtesa 19, Hyrja 8, Kati 9","postalCode":"1019","addressLocality":"Tiranë","addressCountry":"AL"},"sameAs":["https://www.instagram.com/kkgproject/","https://www.facebook.com/100066322906524/","https://www.linkedin.com/in/henrialeksi/"],"description":"Supervision, Testing, Consultancy, Fier, Patos, Roskovec, Strum, Kurjan, 2019. Supervision, testing, and consultancy for the rehabilitation of health centers…","knowsAbout":["Construction supervision","Acceptance inspection and certification","Technical testing","Construction inspection","Architectural design","Structural engineering","Project management"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kkg.al/en.html"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://kkg.al/projects.html"},{"@type":"ListItem","position":3,"name":"Health Project for the Rehabilitation of Health Centers in the Fier Region","item":"https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://kkg.al/#kkg","name":"KKG Project sh.p.k.","alternateName":"KKG Project","slogan":"Knowledge, Keep-supervision & General Engineering","url":"https://kkg.al/","logo":"https://kkg.al/assets/img/apple-touch-icon.png","image":"https://kkg.al/assets/img/og.jpg","email":"henrialeksi@kkgproject.com","telephone":["+355692020117","+355682050122"],"foundingDate":"2014","areaServed":{"@type":"Country","name":"Albania"},"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Rruga \"Sami Frashëri\", Ndërtesa 19, Hyrja 8, Kati 9","postalCode":"1019","addressLocality":"Tiranë","addressCountry":"AL"},"sameAs":["https://www.instagram.com/kkgproject/","https://www.facebook.com/100066322906524/","https://www.linkedin.com/in/henrialeksi/"],"description":"Supervision, Testing, Consultancy, Fier, Patos, Roskovec, Strum, Kurjan, 2019. Supervision, testing, and consultancy for the rehabilitation of health centers…","knowsAbout":["Construction supervision","Acceptance inspection and certification","Technical testing","Construction inspection","Architectural design","Structural engineering","Project management"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kkg.al/en"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://kkg.al/projects"},{"@type":"ListItem","position":3,"name":"Health Project for the Rehabilitation of Health Centers in the Fier Region","item":"https://kkg.al/project-7-health-project-for-the-rehabilitation-of-health"}]}]}</script>
 <meta name="theme-color" content="#0C1B3F">
 <meta name="view-transition" content="same-origin">
 <link rel="icon" href="assets/img/logo_nav.svg" type="image/svg+xml">
@@ -58,32 +61,32 @@
 
 <header class="site-header">
   <div class="site-header__bar">
-    <a class="brand" href="en.html" aria-label="KKG Project, home">
+    <a class="brand" href="/en" aria-label="KKG Project, home">
       <img src="assets/img/logo_nav.svg" width="34" height="34" alt="">
       <span class="brand__text"><span class="brand__name">KKG Project</span><span class="brand__slogan"><b>K</b>nowledge, <b>K</b>eep&#8209;supervision &amp;<br class="brand__br"> <b>G</b>eneral Engineering</span></span>
     </a>
     <nav class="nav" aria-label="Main">
       <span class="nav__pill" aria-hidden="true"></span>
-      <a href="en.html" data-nav="kreu">Home</a>
-      <a href="company.html" data-nav="kompania">Company</a>
-      <a href="services.html" data-nav="sherbimet">Services</a>
-      <a href="projects.html" data-nav="projektet" aria-current="page">Projects</a>
-      <a href="en.html#harta-3d">3D map</a>
-      <a href="contact.html" data-nav="kontakt">Contact</a>
+      <a href="/en" data-nav="kreu">Home</a>
+      <a href="/company" data-nav="kompania">Company</a>
+      <a href="/services" data-nav="sherbimet">Services</a>
+      <a href="/projects" data-nav="projektet" aria-current="page">Projects</a>
+      <a href="/en#harta-3d">3D map</a>
+      <a href="/contact" data-nav="kontakt">Contact</a>
     </nav>
-    <a class="btn btn--accent btn--sm site-header__cta" href="contact.html" data-magnetic><span>Request a quote</span> <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-    <a class="lang" href="projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave.html" hreflang="sq" lang="sq" data-lang="sq" aria-label="Lexojeni këtë faqe në shqip">SQ</a>
+    <a class="btn btn--accent btn--sm site-header__cta" href="/contact" data-magnetic><span>Request a quote</span> <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+    <a class="lang" href="/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave" hreflang="sq" lang="sq" data-lang="sq" aria-label="Lexojeni këtë faqe në shqip">SQ</a>
     <details class="menu">
       <summary aria-label="Open the menu"><span class="menu__lines" aria-hidden="true"><i></i><i></i></span></summary>
       <nav class="menu__panel" aria-label="Main, mobile">
-        <a href="en.html" data-nav="kreu">Home</a>
-        <a href="company.html" data-nav="kompania">Company</a>
-        <a href="services.html" data-nav="sherbimet">Services</a>
-        <a href="projects.html" data-nav="projektet" aria-current="page">Projects</a>
-        <a href="en.html#harta-3d">3D map</a>
-        <a href="contact.html" data-nav="kontakt">Contact</a>
-        <a class="menu__lang" href="projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave.html" hreflang="sq" lang="sq" data-lang="sq"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg> Shqip</a>
-        <a class="btn btn--accent" href="contact.html">Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        <a href="/en" data-nav="kreu">Home</a>
+        <a href="/company" data-nav="kompania">Company</a>
+        <a href="/services" data-nav="sherbimet">Services</a>
+        <a href="/projects" data-nav="projektet" aria-current="page">Projects</a>
+        <a href="/en#harta-3d">3D map</a>
+        <a href="/contact" data-nav="kontakt">Contact</a>
+        <a class="menu__lang" href="/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave" hreflang="sq" lang="sq" data-lang="sq"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg> Shqip</a>
+        <a class="btn btn--accent" href="/contact">Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
       </nav>
     </details>
   </div>
@@ -92,7 +95,7 @@
 <main id="main" tabindex="-1">
 <section class="page-head page-head--project">
   <div class="container">
-    <nav class="crumb" aria-label="You are here" data-rise><a href="en.html">Home</a><span class="crumb__line" aria-hidden="true"></span><a href="projects.html">Projects</a></nav>
+    <nav class="crumb" aria-label="You are here" data-rise><a href="/en">Home</a><span class="crumb__line" aria-hidden="true"></span><a href="/projects">Projects</a></nav>
     <h1 data-split>Health Project for the Rehabilitation of Health Centers in the Fier Region</h1>
     <dl class="pfacts" data-rise><div><dt>Year</dt><dd>2019</dd></div><div><dt>Location</dt><dd>Fier, Patos, Roskovec, Strum, Kurjan</dd></div><div><dt>Service</dt><dd>Supervision, Testing, Consultancy</dd></div><div><dt>Client</dt><dd>Fier Municipality</dd></div></dl>
   </div>
@@ -102,11 +105,11 @@
   <div class="container pdetail">
     <p class="pdetail__body" data-reveal>Supervision, testing, and consultancy for the rehabilitation of health centers in the Fier Region, including Patos, Roskovec, Strum, and Kurjan. The project involved overseeing works for the improvement of interior spaces, installation of evacuation signs and fire extinguishers, as well as the arrangement of emergency exits to the parking area and the audible alarm system, ensuring compliance with safety and functionality standards.</p>
     <div class="pdetail__pics"><img src="assets/img/p/7-1.webp?v=667bfc53" alt="Interior spaces of the health center with evacuation signs and fire extinguishers" width="1024" height="768" fetchpriority="high" decoding="async"><img src="assets/img/p/7-2.webp?v=364edc39" alt="Main entrance of the rehabilitated health center" width="1024" height="768" loading="lazy" decoding="async"><img src="assets/img/p/7-3.webp?v=45679e18" alt="Emergency exit to the parking area and audible alarm system" width="1024" height="768" loading="lazy" decoding="async"></div>
-    <nav class="pdetail__nav" aria-label="Projects"><a class="link-arrow" href="projects.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg> All projects</a><a class="pdetail__next" href="project-6-ost-transmission-system-operator.html"><span>Next project</span><b>OST - Transmission System Operator</b></a></nav>
+    <nav class="pdetail__nav" aria-label="Projects"><a class="link-arrow" href="/projects"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg> All projects</a><a class="pdetail__next" href="/project-6-ost-transmission-system-operator"><span>Next project</span><b>OST - Transmission System Operator</b></a></nav>
   </div>
 </section>
 
-<section class="section cta"><div class="container"><div class="cta__card" data-reveal><h2>A quote for <em>your project</em></h2><p>Send us the building's details, its location and the timeline of the works, and we will reply with a quote.</p><div class="cta__actions"><a class="btn btn--light btn--lg" href="contact.html" data-magnetic>Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="btn btn--glass btn--lg" href="tel:+355692020117"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg> +355 69 202 0117</a></div></div></div></section>
+<section class="section cta"><div class="container"><div class="cta__card" data-reveal><h2>A quote for <em>your project</em></h2><p>Send us the building's details, its location and the timeline of the works, and we will reply with a quote.</p><div class="cta__actions"><a class="btn btn--light btn--lg" href="/contact" data-magnetic>Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="btn btn--glass btn--lg" href="tel:+355692020117"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg> +355 69 202 0117</a></div></div></div></section>
 </main>
 
 <footer class="site-footer">
@@ -118,11 +121,11 @@
     <div>
       <h2 class="site-footer__h">Pages</h2>
       <ul>
-        <li><a href="company.html">Company</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave.html" hreflang="sq" lang="sq" data-lang="sq">Shqip</a></li>
+        <li><a href="/company">Company</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/projekt-7-projekti-shendetesi-per-rehabilitimin-e-qendrave" hreflang="sq" lang="sq" data-lang="sq">Shqip</a></li>
       </ul>
     </div>
     <div>
@@ -146,7 +149,7 @@
   </div>
   <div class="container site-footer__base">
     <p>© 2026 KKG Project sh.p.k. All rights reserved.</p>
-    <p class="site-footer__legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><button type="button" class="site-footer__consent" data-consent-open>Cookie settings</button></p>
+    <p class="site-footer__legal"><a href="/privacy">Privacy</a><a href="/terms">Terms of use</a><button type="button" class="site-footer__consent" data-consent-open>Cookie settings</button></p>
   </div>
 </footer>
 
@@ -159,7 +162,7 @@
     <h2 class="sheet__title" id="sheet-title"></h2>
     <div class="sheet__pics" id="sheet-pics"></div>
     <p class="sheet__body" id="sheet-body"></p>
-    <div class="sheet__actions"><button class="btn btn--light btn--line" type="button" id="sheet-3d" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /> </svg> See the 3D model</button><a class="btn btn--accent" href="contact.html">Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
+    <div class="sheet__actions"><button class="btn btn--light btn--line" type="button" id="sheet-3d" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /> </svg> See the 3D model</button><a class="btn btn--accent" href="/contact">Request a quote <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
   </div>
 </dialog>
 
@@ -167,7 +170,7 @@
 
 
 <section class="consent" id="consent" role="region" aria-label="Cookies" hidden>
-  <p class="consent__text">This site only uses the essential storage it needs to work (such as your language choice). Analytics and any other non-essential scripts load only if you accept. <a href="privacy.html#cookies">More</a></p>
+  <p class="consent__text">This site only uses the essential storage it needs to work (such as your language choice). Analytics and any other non-essential scripts load only if you accept. <a href="/privacy#cookies">More</a></p>
   <div class="consent__actions">
     <button type="button" class="consent__btn" data-consent-choice="denied">Reject</button>
     <button type="button" class="consent__btn" data-consent-choice="granted">Accept</button>
@@ -179,6 +182,6 @@
 
 <script src="assets/js/lenis.js?v=e2911663"></script>
 <script src="assets/js/motion.js?v=9bc4a783"></script>
-<script src="app.js?v=89dccdc2"></script>
+<script src="app.js?v=5c70e0de"></script>
 </body>
 </html>

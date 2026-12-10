@@ -2,7 +2,7 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J6LubRFxmu8Diaq2EMVDjH0sGyfM4FwjUqpgVZz9v9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FY/PbD6igXkQtZFihx19z93NcbApD8tavTGbwo1VY5A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* Language: Albanian for visitors whose browser speaks Albanian or who are in Albania, English for everyone else.
@@ -13,6 +13,9 @@
   // clickjacking: inside another site's frame the page stays invisible (GitHub Pages cannot send frame-ancestors)
   if (self !== top) try { top.location.hostname; } catch (e) { d.style.visibility = 'hidden'; }
   d.classList.add('js');
+  // an old address (…/kompania.html, …/index.html) shows clean in the address bar; both load the same page
+  var path = location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  if (path !== location.pathname) history.replaceState(null, '', path + location.search + location.hash);
   try { saved = localStorage.getItem(k); } catch (e) {}
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-lang]');
@@ -45,32 +48,32 @@
 
 <header class="site-header">
   <div class="site-header__bar">
-    <a class="brand" href="index.html" aria-label="KKG Project, kreu">
+    <a class="brand" href="/" aria-label="KKG Project, kreu">
       <img src="assets/img/logo_nav.svg" width="34" height="34" alt="">
       <span class="brand__text"><span class="brand__name">KKG Project</span><span class="brand__slogan"><b>K</b>nowledge, <b>K</b>eep&#8209;supervision &amp;<br class="brand__br"> <b>G</b>eneral Engineering</span></span>
     </a>
     <nav class="nav" aria-label="Kryesore">
       <span class="nav__pill" aria-hidden="true"></span>
-      <a href="index.html" data-nav="kreu">Kreu</a>
-      <a href="kompania.html" data-nav="kompania">Kompania</a>
-      <a href="sherbimet.html" data-nav="sherbimet">Shërbimet</a>
-      <a href="projektet.html" data-nav="projektet">Projektet</a>
-      <a href="index.html#harta-3d">Harta 3D</a>
-      <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
+      <a href="/" data-nav="kreu">Kreu</a>
+      <a href="/kompania" data-nav="kompania">Kompania</a>
+      <a href="/sherbimet" data-nav="sherbimet">Shërbimet</a>
+      <a href="/projektet" data-nav="projektet">Projektet</a>
+      <a href="/#harta-3d">Harta 3D</a>
+      <a href="/kontakt" data-nav="kontakt">Kontakt</a>
     </nav>
-    <a class="btn btn--accent btn--sm site-header__cta" href="kontakt.html" data-magnetic><span>Kërkoni ofertë</span> <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-    <a class="lang" href="en.html" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>
+    <a class="btn btn--accent btn--sm site-header__cta" href="/kontakt" data-magnetic><span>Kërkoni ofertë</span> <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+    <a class="lang" href="/en" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>
     <details class="menu">
       <summary aria-label="Hap menunë"><span class="menu__lines" aria-hidden="true"><i></i><i></i></span></summary>
       <nav class="menu__panel" aria-label="Kryesore, celular">
-        <a href="index.html" data-nav="kreu">Kreu</a>
-        <a href="kompania.html" data-nav="kompania">Kompania</a>
-        <a href="sherbimet.html" data-nav="sherbimet">Shërbimet</a>
-        <a href="projektet.html" data-nav="projektet">Projektet</a>
-        <a href="index.html#harta-3d">Harta 3D</a>
-        <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
-        <a class="menu__lang" href="en.html" hreflang="en" lang="en" data-lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg> English</a>
-        <a class="btn btn--accent" href="kontakt.html">Kërkoni ofertë <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        <a href="/" data-nav="kreu">Kreu</a>
+        <a href="/kompania" data-nav="kompania">Kompania</a>
+        <a href="/sherbimet" data-nav="sherbimet">Shërbimet</a>
+        <a href="/projektet" data-nav="projektet">Projektet</a>
+        <a href="/#harta-3d">Harta 3D</a>
+        <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+        <a class="menu__lang" href="/en" hreflang="en" lang="en" data-lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg> English</a>
+        <a class="btn btn--accent" href="/kontakt">Kërkoni ofertë <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
       </nav>
     </details>
   </div>
@@ -79,13 +82,13 @@
 <main id="main" tabindex="-1">
 <section class="page-head page-head--404">
   <div class="container">
-    <nav class="crumb" aria-label="Ku jeni" data-rise><a href="index.html">Kreu</a><span class="crumb__line" aria-hidden="true"></span><span aria-current="page">404</span></nav>
+    <nav class="crumb" aria-label="Ku jeni" data-rise><a href="/">Kreu</a><span class="crumb__line" aria-hidden="true"></span><span aria-current="page">404</span></nav>
     <h1 data-split>Kjo faqe nuk <em>ekziston</em></h1>
     <p class="page-head__lead" data-rise>Lidhja mund të jetë e vjetër ose e shkruar gabim. Përdorni lidhjet më poshtë për të vazhduar.</p>
     <div class="hero__actions" data-rise>
-      <a class="btn btn--light btn--lg" href="index.html" data-magnetic>Kthehuni te kreu <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-      <a class="btn btn--ghost btn--lg" href="projektet.html">Shikoni projektet</a>
-      <a class="btn btn--ghost btn--lg" href="en.html" lang="en" hreflang="en" data-lang="en">English</a>
+      <a class="btn btn--light btn--lg" href="/" data-magnetic>Kthehuni te kreu <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+      <a class="btn btn--ghost btn--lg" href="/projektet">Shikoni projektet</a>
+      <a class="btn btn--ghost btn--lg" href="/en" lang="en" hreflang="en" data-lang="en">English</a>
     </div>
   </div>
 </section>
@@ -101,11 +104,11 @@
     <div>
       <h2 class="site-footer__h">Faqet</h2>
       <ul>
-        <li><a href="kompania.html">Kompania</a></li>
-        <li><a href="sherbimet.html">Shërbimet</a></li>
-        <li><a href="projektet.html">Projektet</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="en.html" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="/kompania">Kompania</a></li>
+        <li><a href="/sherbimet">Shërbimet</a></li>
+        <li><a href="/projektet">Projektet</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+        <li><a href="/en" hreflang="en" lang="en" data-lang="en">English</a></li>
       </ul>
     </div>
     <div>
@@ -129,7 +132,7 @@
   </div>
   <div class="container site-footer__base">
     <p>© 2026 KKG Project sh.p.k. Të gjitha të drejtat e rezervuara.</p>
-    <p class="site-footer__legal"><a href="privatesia.html">Privatësia</a><a href="kushtet.html">Kushtet e përdorimit</a><button type="button" class="site-footer__consent" data-consent-open>Cilësimet e cookies</button></p>
+    <p class="site-footer__legal"><a href="/privatesia">Privatësia</a><a href="/kushtet">Kushtet e përdorimit</a><button type="button" class="site-footer__consent" data-consent-open>Cilësimet e cookies</button></p>
   </div>
 </footer>
 
@@ -142,7 +145,7 @@
     <h2 class="sheet__title" id="sheet-title"></h2>
     <div class="sheet__pics" id="sheet-pics"></div>
     <p class="sheet__body" id="sheet-body"></p>
-    <div class="sheet__actions"><button class="btn btn--light btn--line" type="button" id="sheet-3d" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /> </svg> Shikoni maketin 3D</button><a class="btn btn--accent" href="kontakt.html">Kërkoni një ofertë <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
+    <div class="sheet__actions"><button class="btn btn--light btn--line" type="button" id="sheet-3d" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /> </svg> Shikoni maketin 3D</button><a class="btn btn--accent" href="/kontakt">Kërkoni një ofertë <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
   </div>
 </dialog>
 
@@ -150,7 +153,7 @@
 
 
 <section class="consent" id="consent" role="region" aria-label="Cookies" hidden>
-  <p class="consent__text">Faqja përdor vetëm ruajtjen thelbësore që i duhet për të funksionuar (si gjuha që zgjidhni). Analitika dhe çdo skript tjetër jo-thelbësor ngarkohen vetëm nëse pranoni. <a href="privatesia.html#cookies">Më shumë</a></p>
+  <p class="consent__text">Faqja përdor vetëm ruajtjen thelbësore që i duhet për të funksionuar (si gjuha që zgjidhni). Analitika dhe çdo skript tjetër jo-thelbësor ngarkohen vetëm nëse pranoni. <a href="/privatesia#cookies">Më shumë</a></p>
   <div class="consent__actions">
     <button type="button" class="consent__btn" data-consent-choice="denied">Refuzo</button>
     <button type="button" class="consent__btn" data-consent-choice="granted">Prano</button>
@@ -162,6 +165,6 @@
 
 <script src="assets/js/lenis.js?v=e2911663"></script>
 <script src="assets/js/motion.js?v=9bc4a783"></script>
-<script src="app.js?v=89dccdc2"></script>
+<script src="app.js?v=5c70e0de"></script>
 </body>
 </html>
